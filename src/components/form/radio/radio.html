@@ -220,5 +220,11 @@
         <p class="ods-paragraph ods-margin-top-20 ods-padding-top-5">Value selected: {{ selectedValue }}</p>
       </div>
     </div>
+    <div class="ods-grid__column--12">
+      <h2 class="ods-devtools-text-preset-2">Vue – error and required</h2>
+      <div id="ods-radio-vue-2">
+        <ods-radiogroup name="radiogrouperror" :fieldset-text="fieldsetText" :selected="selectedValue" error-id="radiogrouperror-error" error-message="Error message" :items="items" v-on:select="(value) => {selectedValue = value}" :aria-required="true" required-text="Required"></ods-radiogroup>
+      </div>
+    </div>
   </div>
 </div>
