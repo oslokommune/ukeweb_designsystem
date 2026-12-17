@@ -8,14 +8,9 @@
     <div class="ods-grid__column--12">
       <div class="ods-infobox ods-infobox--yellow ods-margin-bottom-3">
         <h2 class="ods-infobox__heading">Important</h2>
-        <p>The card has some restriction as to how much text it can contain. The text should never be so long that the box grows bigger than the image on medium and large. There should be added "..." if the text is too long.
-          <ul class="ods-unordered-list ods-margin-top-2">
-            <li class="ods-unordered-list__item">The label should only go on one line</li>
-            <li class="ods-unordered-list__item">The header can go on two lines</li>
-            <li class="ods-unordered-list__item">The text can go on three lines</li>
-            <li class="ods-unordered-list__item">The metadata can go on two lines on medium but on one line for large breakpoint</li>
-          </ul>
-        </p>
+        <p>On medium and large screens the text content decides the height of the card. By default the image takes up 4 of 12 grid columns of the card, and its height follows the text content. When the text grows, the image grows in height, but not in width. On small screens the image is shown above the text.</p>
+        <p class="ods-margin-top-2">The link is placed in the heading, so the heading text is the link text. The whole card is still clickable, and the focus ring is shown around the whole card. A card with a call to action button or link has no card link, see "Call to action".</p>
+        </ul>
       </div>
     </div>
     <div class="ods-grid__column--12">
@@ -26,17 +21,15 @@
             <div class="ods-grid__column--9">
               <div class="ods-devtools-code__box__code">
                 <div class="ods-landscape-card">
-                  <a class="ods-landscape-card__link" href="javascript:void(0)">
-                    <div class="ods-landscape-card__media">
-                      <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
-                    </div>
-                    <div class="ods-landscape-card__content">
-                      <p class="ods-landscape-card__label">Label</p>
-                      <h3 class="ods-landscape-card__heading">Heading</h3>
-                      <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                      <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-                    </div>
-                  </a>
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -45,24 +38,213 @@
       </div>
     </div>
     <div class="ods-grid__column--12">
-      <h2 class="ods-devtools-text-preset-1">Blue background</h2>
+      <h2 class="ods-devtools-text-preset-1">Colors</h2>
+      <p class="ods-paragraph">There are multiple colors that you can use as a background color. These colors are the ones that give the best contrast and allows the content to show best.</p>
+    </div>
+    <div class="ods-grid ods-grid__column--12">
+      <div class="ods-grid__column--4">
+        <div class="ods-padding-8 ods-color-bg-gray-light">
+          <h2 class="ods-text--size-delta">Gray-light (default)</h2>
+          <ul class="ods-text--size-kilo">
+            <li class="ods-padding-bottom-3">#f9f9f9</li>
+            <li>$gray-light</li>
+            <li>ods-landscape-card</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ods-grid__column--4">
+        <div class="ods-padding-8 ods-color-bg-white">
+          <h2 class="ods-text--size-delta">White</h2>
+          <ul class="ods-text--size-kilo">
+            <li class="ods-padding-bottom-3">#ffffff</li>
+            <li>$white</li>
+            <li>ods-landscape-card--white</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ods-grid__column--4">
+        <div class="ods-padding-8 ods-color-bg-yellow">
+          <h2 class="ods-text--size-delta">Yellow</h2>
+          <ul class="ods-text--size-kilo">
+            <li class="ods-padding-bottom-3">#f9c66b</li>
+            <li>$yellow</li>
+            <li>ods-landscape-card--yellow</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ods-grid__column--4">
+        <div class="ods-padding-8 ods-color-bg-blue-light">
+          <h2 class="ods-text--size-delta">Blue-light</h2>
+          <ul class="ods-text--size-kilo">
+            <li class="ods-padding-bottom-3">#b3f5ff</li>
+            <li>$blue-light</li>
+            <li>ods-landscape-card--blue-light</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ods-grid__column--4">
+        <div class="ods-padding-8 ods-color-bg-green-light">
+          <h2 class="ods-text--size-delta">Green-light</h2>
+          <ul class="ods-text--size-kilo">
+            <li class="ods-padding-bottom-3">#c7f6c9</li>
+            <li>$green-light</li>
+            <li>ods-landscape-card--green-light</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ods-grid__column--4">
+        <div class="ods-padding-8 ods-color-bg-beige">
+          <h2 class="ods-text--size-delta">Beige</h2>
+          <ul class="ods-text--size-kilo">
+            <li class="ods-padding-bottom-3">#f8f0dd</li>
+            <li>$beige</li>
+            <li>ods-landscape-card--beige</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ods-grid__column--12">
+      <h2 class="ods-devtools-text-preset-1">Long text</h2>
+      <p class="ods-paragraph">The image follows the height of the text content</p>
       <div class="ods-devtools-code">
         <div class="ods-devtools-code__box">
           <div class="ods-grid">
             <div class="ods-grid__column--9">
               <div class="ods-devtools-code__box__code">
-                <div class="ods-landscape-card ods-landscape-card--blue-light">
-                  <a class="ods-landscape-card__link" href="javascript:void(0)">
-                    <div class="ods-landscape-card__media">
-                      <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                <div class="ods-landscape-card">
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">A longer heading that goes over two lines to show how the card grows</a></h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+                    <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ods-grid__column--12">
+      <h2 class="ods-devtools-text-preset-1">Image width</h2>
+      <p class="ods-paragraph">The image takes up 4 of 12 grid columns by default. Use <code>ods-landscape-card--image-columns-5</code> or <code>ods-landscape-card--image-columns-6</code> to make the image wider. The text takes up the rest of the columns. Applies to medium and large screens.</p>
+    </div>
+    <div class="ods-grid__column--12">
+      <h3 class="ods-devtools-text-preset-2">4 of 12 columns (default)</h3>
+      <div class="ods-devtools-code">
+        <div class="ods-devtools-code__box">
+          <div class="ods-grid">
+            <div class="ods-grid__column--9">
+              <div class="ods-devtools-code__box__code">
+                <div class="ods-landscape-card">
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="ods-devtools-text-preset-2">5 of 12 columns</h3>
+      <div class="ods-devtools-code">
+        <div class="ods-devtools-code__box">
+          <div class="ods-grid">
+            <div class="ods-grid__column--9">
+              <div class="ods-devtools-code__box__code">
+                <div class="ods-landscape-card ods-landscape-card--image-columns-5">
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="ods-devtools-text-preset-2">6 of 12 columns</h3>
+      <div class="ods-devtools-code">
+        <div class="ods-devtools-code__box">
+          <div class="ods-grid">
+            <div class="ods-grid__column--9">
+              <div class="ods-devtools-code__box__code">
+                <div class="ods-landscape-card ods-landscape-card--image-columns-6">
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ods-grid__column--12">
+      <h2 class="ods-devtools-text-preset-1">Call to action</h2>
+      <p class="ods-paragraph">When the card has a call to action button or link, the card itself is not a link. Leave out <code>ods-landscape-card__link</code> from the heading and place the button or link in <code>ods-landscape-card__actions</code>. The call to action is then the only link in the card.</p>
+      <p class="ods-paragraph">Button</p>
+      <div class="ods-devtools-code">
+        <div class="ods-devtools-code__box">
+          <div class="ods-grid">
+            <div class="ods-grid__column--9">
+              <div class="ods-devtools-code__box__code">
+                <div class="ods-landscape-card">
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading">Heading</h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <div class="ods-landscape-card__actions">
+                      <a class="ods-button" href="javascript:void(0)">Call to action</a>
                     </div>
-                    <div class="ods-landscape-card__content">
-                      <p class="ods-landscape-card__label">Label</p>
-                      <h3 class="ods-landscape-card__heading">Heading</h3>
-                      <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                      <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h2 class="ods-devtools-text-preset-1">Link</h2>
+      <div class="ods-devtools-code">
+        <div class="ods-devtools-code__box">
+          <div class="ods-grid">
+            <div class="ods-grid__column--9">
+              <div class="ods-devtools-code__box__code">
+                <div class="ods-landscape-card">
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading">Heading</h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <div class="ods-landscape-card__actions">
+                      <a class="ods-link ods-link--arrow-right" href="javascript:void(0)">Read more about the topic</a>
                     </div>
-                  </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -78,41 +260,12 @@
             <div class="ods-grid__column--9">
               <div class="ods-devtools-code__box__code">
                 <div class="ods-landscape-card ods-landscape-card--no-image">
-                  <a class="ods-landscape-card__link" href="javascript:void(0)">
-                    <div class="ods-landscape-card__content">
-                      <p class="ods-landscape-card__label">Label</p>
-                      <h3 class="ods-landscape-card__heading">Heading</h3>
-                      <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                      <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="ods-grid__column--12">
-      <h2 class="ods-devtools-text-preset-1">Hide image on small screens</h2>
-      <p class="ods-paragraph">Hide image on small screens only</p>
-      <div class="ods-devtools-code">
-        <div class="ods-devtools-code__box">
-          <div class="ods-grid">
-            <div class="ods-grid__column--9">
-              <div class="ods-devtools-code__box__code">
-                <div class="ods-landscape-card ods-landscape-card--image-breakpoint-medium">
-                  <a class="ods-landscape-card__link" href="javascript:void(0)">
-                    <div class="ods-landscape-card__media">
-                      <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
-                    </div>
-                    <div class="ods-landscape-card__content">
-                      <p class="ods-landscape-card__label">Label</p>
-                      <h3 class="ods-landscape-card__heading">Heading</h3>
-                      <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                      <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-                    </div>
-                  </a>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+                    <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                    <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -128,69 +281,15 @@
             <div class="ods-grid__column--9">
               <div class="ods-devtools-code__box__code">
                 <div class="ods-landscape-card ods-landscape-card--zoom">
-                  <a class="ods-landscape-card__link" href="javascript:void(0)">
-                    <div class="ods-landscape-card__media">
-                      <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/768/15.jpg" alt="Image description" />
-                    </div>
-                    <div class="ods-landscape-card__content">
-                      <p class="ods-landscape-card__label">Label</p>
-                      <h3 class="ods-landscape-card__heading">Heading</h4>
-                      <p class="ods-landscape-card__text">Simply dummy text</p>
-                      <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="ods-grid__column--12">
-      <h2 class="ods-devtools-text-preset-1">Small</h2>
-      <div class="ods-devtools-code">
-        <div class="ods-devtools-code__box">
-          <div class="ods-grid">
-            <div class="ods-grid__column--6">
-              <div class="ods-devtools-code__box__code">
-                <div class="ods-landscape-card ods-landscape-card--small">
-                  <a class="ods-landscape-card__link" href="javascript:void(0)">
-                    <div class="ods-landscape-card__media">
-                      <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/23.jpg" alt="Image description" />
-                    </div>
-                    <div class="ods-landscape-card__content">
-                      <p class="ods-landscape-card__label">Label</p>
-                      <h3 class="ods-landscape-card__heading">Heading</h4>
-                      <p class="ods-landscape-card__text">Simply dummy text</p>
-                      <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="ods-grid__column--12">
-      <h2 class="ods-devtools-text-preset-1">White</h2>
-      <div class="ods-devtools-code">
-        <div class="ods-devtools-code__box ods-devtools-code__box--gray-light">
-          <div class="ods-grid">
-            <div class="ods-grid__column--6">
-              <div class="ods-devtools-code__box__code">
-                <div class="ods-landscape-card ods-landscape-card--small ods-landscape-card--white">
-                  <a class="ods-landscape-card__link" href="javascript:void(0)">
-                    <div class="ods-landscape-card__media">
-                      <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/16.jpg" alt="Image description" />
-                    </div>
-                    <div class="ods-landscape-card__content">
-                      <p class="ods-landscape-card__label">Label</p>
-                      <h3 class="ods-landscape-card__heading">Heading</h4>
-                      <p class="ods-landscape-card__text">Simply dummy text</p>
-                      <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-                    </div>
-                  </a>
+                  <div class="ods-landscape-card__media">
+                    <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/768/15.jpg" alt="Image description" />
+                  </div>
+                  <div class="ods-landscape-card__content">
+                    <p class="ods-landscape-card__label">Label</p>
+                    <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+                    <p class="ods-landscape-card__text">Simply dummy text</p>
+                    <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -207,181 +306,135 @@
     <div class="ods-grid__column--12 ods-grid__column--9-breakpoint-medium">
       <h2 class="ods-devtools-text-preset-2">Default</h2>
       <div class="ods-landscape-card">
-        <a class="ods-landscape-card__link" href="javascript:void(0)">
-          <div class="ods-landscape-card__media">
-            <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
-          </div>
-          <div class="ods-landscape-card__content">
-            <p class="ods-landscape-card__label">Label</p>
-            <h3 class="ods-landscape-card__heading">Heading</h3>
-            <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-            <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-          </div>
-        </a>
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+        </div>
       </div>
     </div>
     <div class="ods-grid__column--12 ods-grid__column--9-breakpoint-medium">
       <div class="ods-landscape-card">
-        <a class="ods-landscape-card__link" href="javascript:void(0)">
-          <div class="ods-landscape-card__media">
-            <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
-          </div>
-          <div class="ods-landscape-card__content">
-            <p class="ods-landscape-card__label">Label1 Label2 Label3 Label4 Label5 Label6 Label7 Label8 Label9 Label10</p>
-            <h3 class="ods-landscape-card__heading">This is a very long heading used to test how the component handles line breaks without looking completely broken </h3>
-            <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-            <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-          </div>
-        </a>
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label1 Label2 Label3 Label4 Label5 Label6 Label7 Label8 Label9 Label10</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">This is a very long heading used to test how the component handles line breaks without looking completely broken </a></h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+        </div>
       </div>
     </div>
-    <div class="ods-grid__column--12 ods-grid__column--8-breakpoint-medium">
+    <div class="ods-grid__column--12 ods-grid__column--9-breakpoint-medium">
+      <h2 class="ods-devtools-text-preset-2">Hide image on small screens only</h2>
       <div class="ods-landscape-card ods-landscape-card--image-breakpoint-medium">
-        <a class="ods-landscape-card__link" href="javascript:void(0)">
-          <div class="ods-landscape-card__media">
-            <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+        </div>
+      </div>
+    </div>
+    <div class="ods-grid__column--12 ods-grid__column--9-breakpoint-medium">
+      <h2 class="ods-devtools-text-preset-2">Image width</h2>
+      <div class="ods-landscape-card ods-landscape-card--image-columns-5 ods-margin-bottom-4">
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Image 5 of 12 columns</a></h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+        </div>
+      </div>
+      <div class="ods-landscape-card ods-landscape-card--image-columns-6">
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Image 6 of 12 columns</a></h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+        </div>
+      </div>
+    </div>
+    <div class="ods-grid__column--12 ods-grid__column--9-breakpoint-medium">
+      <h2 class="ods-devtools-text-preset-2">Call to action</h2>
+      <div class="ods-landscape-card ods-margin-bottom-4">
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading">Heading</h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <div class="ods-landscape-card__actions">
+            <a class="ods-button" href="javascript:void(0)">Call to action</a>
           </div>
-          <div class="ods-landscape-card__content">
-            <p class="ods-landscape-card__label">Label</p>
-            <h3 class="ods-landscape-card__heading">Heading</h3>
-            <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text.</p>
-            <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+        </div>
+      </div>
+      <div class="ods-landscape-card">
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading">Heading</h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <div class="ods-landscape-card__actions">
+            <a class="ods-link ods-link--arrow-right" href="javascript:void(0)">Read more about the topic</a>
           </div>
-        </a>
+        </div>
       </div>
     </div>
     <div class="ods-grid__column--10">
       <h2 class="ods-devtools-text-preset-1">No image</h2>
       <div class="ods-landscape-card ods-landscape-card--no-image">
-        <a class="ods-landscape-card__link" href="javascript:void(0)">
-          <div class="ods-landscape-card__content">
-            <p class="ods-landscape-card__label">Label</p>
-            <h3 class="ods-landscape-card__heading">Heading</h3>
-            <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-            <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-          </div>
-        </a>
-      </div>
-    </div>
-    <div class="ods-grid__column--12">
-      <h2 class="ods-devtools-text-preset-2">Small + white</h2>
-      <div class="ods-grid ods-grid--gap">
-        <div class="ods-grid__column--12 ods-grid__column--6-breakpoint-medium">
-          <div class="ods-landscape-card ods-landscape-card--small">
-            <a class="ods-landscape-card__link" href="javascript:void(0)">
-              <div class="ods-landscape-card__media">
-                <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/23.jpg" alt="Image description" />
-              </div>
-              <div class="ods-landscape-card__content">
-                <p class="ods-landscape-card__label">Label</p>
-                <h3 class="ods-landscape-card__heading">Heading</h3>
-                <p class="ods-landscape-card__text">Simply dummy text</p>
-                <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="ods-grid__column--12 ods-grid__column--6-breakpoint-medium">
-          <div class="ods-landscape-card ods-landscape-card--small ods-landscape-card--white">
-            <a class="ods-landscape-card__link" href="javascript:void(0)">
-              <div class="ods-landscape-card__media">
-                <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/16.jpg" alt="Image description" />
-              </div>
-              <div class="ods-landscape-card__content">
-                <p class="ods-landscape-card__label">Label</p>
-                <h3 class="ods-landscape-card__heading">Heading</h3>
-                <p class="ods-landscape-card__text">Simply dummy text</p>
-                <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-              </div>
-            </a>
-          </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
         </div>
       </div>
     </div>
     <div class="ods-grid__column--12 ods-grid__column--8-breakpoint-medium">
       <h2 class="ods-devtools-text-preset-2">Animated</h2>
       <div class="ods-landscape-card ods-landscape-card--zoom">
-        <a class="ods-landscape-card__link" href="javascript:void(0)">
-          <div class="ods-landscape-card__media">
-            <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/768/15.jpg" alt="Image description" />
-          </div>
-          <div class="ods-landscape-card__content">
-            <p class="ods-landscape-card__label">Label</p>
-            <h3 class="ods-landscape-card__heading">Heading</h3>
-            <p class="ods-landscape-card__text">Simply dummy text</p>
-            <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-          </div>
-        </a>
-      </div>
-    </div>
-    <div class="ods-grid__column--12">
-      <h2 class="ods-devtools-text-preset-2">Custom content - Date</h2>
-      <div class="ods-grid ods-grid--gap">
-        <div class="ods-grid__column--6">
-          <div class="ods-landscape-card">
-            <a class="ods-landscape-card__link" href="javascript:void(0)">
-              <div class="ods-landscape-card__media">
-                <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
-              </div>
-              <div class="ods-landscape-card__content">
-                <p class="ods-text--size-kilo ods-text--size-juliett-breakpoint-large ods-text--weight-medium ods-margin-bottom-4">
-                  <span class="ods-icon ods-icons--calendar ods-text--size-hotel ods-text--size-golf-breakpoint-medium ods-text--size-delta-breakpoint-large ods-text--weight-light" aria-label="Date"></span>
-                  <span class="ods-margin-left-1 ods-text--weight-medium">30. august</span>
-                  <span class="ods-icon ods-icon--clock ods-text--size-hotel ods-text--size-golf-breakpoint-medium ods-text--size-delta-breakpoint-large ods-text--weight-light ods-margin-left-4" aria-label="Time"></span>
-                  <span class="ods-margin-left-1 ods-text--weight-medium">10:00</span>
-                </p>
-                <p class="ods-landscape-card__text">It was popularised in the 1960s with the release of Letraset</p>
-              </div>
-            </a>
-          </div>
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/768/15.jpg" alt="Image description" />
         </div>
-        <div class="ods-grid__column--6">
-          <div class="ods-landscape-card">
-            <a class="ods-landscape-card__link" href="javascript:void(0)">
-              <div class="ods-landscape-card__content">
-                <p class="ods-text--size-kilo ods-text--size-juliett-breakpoint-large ods-text--weight-medium ods-margin-bottom-4">
-                  <span class="ods-icon ods-icons--calendar ods-text--size-hotel ods-text--size-golf-breakpoint-medium ods-text--size-delta-breakpoint-large ods-text--weight-light" aria-label="Date"></span>
-                  <span class="ods-margin-left-1 ods-text--weight-medium">30. august</span>
-                  <span class="ods-icon ods-icon--clock ods-text--size-hotel ods-text--size-golf-breakpoint-medium ods-text--size-delta-breakpoint-large ods-text--weight-light ods-margin-left-4" aria-label="Time"></span>
-                  <span class="ods-margin-left-1 ods-text--weight-medium">10:00</span>
-                </p>
-                <p class="ods-landscape-card__text">It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages.</p>
-              </div>
-            </a>
-          </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+          <p class="ods-landscape-card__text">Simply dummy text</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
         </div>
-      </div>
-    </div>
-    <div class="ods-grid__column--8">
-      <h2 class="ods-devtools-text-preset-2">External</h2>
-      <div class="ods-landscape-card ods-landscape-card--external">
-        <a class="ods-landscape-card__link" href="javascript:void(0)">
-          <div class="ods-landscape-card__media">
-            <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
-          </div>
-          <div class="ods-landscape-card__content">
-            <p class="ods-landscape-card__label">Label</p>
-            <h3 class="ods-landscape-card__heading">Heading</h3>
-            <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing.</p>
-            <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-          </div>
-        </a>
       </div>
     </div>
     <div class="ods-grid__column--12 ods-grid__column--8-breakpoint-medium">
       <h2 class="ods-devtools-text-preset-2">Blue</h2>
       <div class="ods-landscape-card ods-landscape-card--blue-light">
-        <a class="ods-landscape-card__link" href="javascript:void(0)">
-          <div class="ods-landscape-card__media">
-            <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
-          </div>
-          <div class="ods-landscape-card__content">
-            <p class="ods-landscape-card__label">Label</p>
-            <h3 class="ods-landscape-card__heading">Heading</h3>
-            <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing.</p>
-            <p class="ods-landscape-card__published">Published: 01.01.2021</p>
-          </div>
-        </a>
+        <div class="ods-landscape-card__media">
+          <img src="https://ukeweb-public.s3.dualstack.eu-central-1.amazonaws.com/images/300x300/17.jpg" alt="Image description" />
+        </div>
+        <div class="ods-landscape-card__content">
+          <p class="ods-landscape-card__label">Label</p>
+          <h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="javascript:void(0)">Heading</a></h2>
+          <p class="ods-landscape-card__text">Lorem Ipsum is simply dummy text of the printing.</p>
+          <p class="ods-landscape-card__published">Published: 01.01.2021</p>
+        </div>
       </div>
     </div>
   </div>
