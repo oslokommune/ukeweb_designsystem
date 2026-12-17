@@ -2,100 +2,134 @@
 @use "system/breakpoints";
 @use "system/colors";
 @use "common/focus";
+@use "system/grid";
 @use "system/icon-map";
 @use "system/spacing";
 @use "system/typography";
 @use "system/states";
 @use "sass:map";
 
-$ods-landscape-card-height-breakpoint-medium: 286px;
-$ods-landscape-card-height-breakpoint-large: 300px;
-$ods-landscape-card-height-large-breakpoint-medium: 421px;
-$ods-landscape-card-height-large-breakpoint-large: 421px;
+// Image height on small screens, where the image is stacked above the text
+$ods-landscape-card-image-height-small: 13.75rem;
 
-.ods-landscape-card {
-  &__media {
-    @include breakpoints.medium {
-      grid-column: 1/-5;
+// Number of grid columns (out of grid.$columns) the image takes up from medium and up
+$ods-landscape-card-image-columns-default: 4;
+
+// Generates an `ods-landscape-card--image-columns-{n}` modifier for each value
+$ods-landscape-card-image-columns-options: 4, 5, 6;
+
+// Places the image on the first $columns grid columns and lets the text take up the rest
+@mixin image-columns($columns) {
+  @include breakpoints.medium {
+    & .ods-landscape-card__media {
+      grid-column: 1 / span $columns;
     }
 
+    & .ods-landscape-card__media + .ods-landscape-card__content {
+      grid-column: #{$columns + 1} / -1;
+    }
+  }
+}
+
+.ods-landscape-card {
+  // Contains the link's ::after, which is stretched over the whole card
+  position: relative;
+
+  @include breakpoints.medium {
+    display: grid;
+    grid-template-columns: repeat(grid.$columns, minmax(0, 1fr));
+  }
+
+  @include image-columns($ods-landscape-card-image-columns-default);
+
+  &__media {
+    position: relative;
+
     img {
-      height: 184px;
-      object-fit: cover;
-      width: 100%;
       display: block;
-      line-height: 0;
+      width: 100%;
+      height: $ods-landscape-card-image-height-small;
+      object-fit: cover;
 
+      // Take the image out of the flow so it never decides the height of the card.
+      // The text content sets the row height, and the image fills that height
+      // while the width stays locked to the grid columns.
       @include breakpoints.medium {
-        height: $ods-landscape-card-height-breakpoint-medium;
-      }
-
-      @include breakpoints.large {
-        height: $ods-landscape-card-height-breakpoint-large;
+        position: absolute;
+        inset: 0;
+        height: 100%;
       }
     }
   }
 
   &__content {
-    @extend %ods-padding-5;
+    @extend %ods-padding-horizontal-5, %ods-padding-vertical-6;
     @extend %ods-color-bg-gray-light;
-    @extend %ods-padding-6-breakpoint-medium, %ods-padding-vertical-8-breakpoint-large;
+    @extend %ods-padding-6-breakpoint-medium, %ods-padding-11-breakpoint-large;
 
     display: grid;
     align-content: center;
 
     @include breakpoints.medium {
-      width: 100%;
-      grid-column: -5/-1;
+      grid-column: 1 / -1;
     }
 
-    @include breakpoints.large {
-      max-height: $ods-landscape-card-height-breakpoint-large;
-      overflow: hidden;
-    }
-
-    & > *:not(:has(span)) {
+    // The actions are left out so the overflow does not clip the button's focus ring
+    & > *:not(:has(span), .ods-landscape-card__actions) {
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
       -webkit-box-orient: vertical;
     }
+
+    // Hovering anywhere on the card hovers the link, through its stretched ::after
+    &:has(.ods-landscape-card__link:hover) {
+      color: states.$hover;
+    }
   }
 
+  // The link sits in the heading, so the heading text is the link text.
+  // Its ::after is stretched over the whole card, so the whole card is
+  // clickable and the focus ring is drawn around the whole card.
   &__link {
     text-decoration: none;
 
-    @include breakpoints.medium {
-      display: grid;
-      grid-template-columns: repeat(9, 1fr);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
 
     &:hover {
-      .ods-landscape-card__content {
-        color: states.$hover;
-      }
-
-      .ods-landscape-card__heading {
-        text-decoration: underline;
-      }
+      text-decoration: underline;
     }
 
     &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible::after {
       @include focus.ring;
+    }
+  }
+
+  @each $columns in $ods-landscape-card-image-columns-options {
+    &--image-columns-#{$columns} {
+      @include image-columns($columns);
     }
   }
 
   &--no-image {
     & .ods-landscape-card__content {
       @include breakpoints.medium {
-        grid-column: 10/1;
+        grid-column: 1 / -1;
       }
     }
   }
 
   &__label {
     @extend %ods-text--size-lima;
-    @extend %ods-margin-bottom-3, %ods-margin-bottom-4-breakpoint-medium;
+    @extend %ods-margin-bottom-2;
     @extend %ods-text--weight-medium;
 
     line-clamp: 1;
@@ -103,7 +137,6 @@ $ods-landscape-card-height-large-breakpoint-large: 421px;
   }
 
   &__heading {
-    @extend %ods-margin-bottom-1;
     @extend %ods-text--size-india, %ods-text--size-golf-breakpoint-medium;
     @extend %ods-text--weight-medium;
 
@@ -112,6 +145,7 @@ $ods-landscape-card-height-large-breakpoint-large: 421px;
   }
 
   &__text {
+    @extend %ods-margin-top-4, %ods-margin-top-6-breakpoint-large;
     @extend %ods-text--size-kilo, %ods-text--size-juliett-breakpoint-large;
     @extend %ods-text--weight-light;
 
@@ -131,6 +165,12 @@ $ods-landscape-card-height-large-breakpoint-large: 421px;
       line-clamp: 1;
       -webkit-line-clamp: 1;
     }
+  }
+
+  // Call to action. A card with a button or a link has no ods-landscape-card__link,
+  // so the call to action is the only link in the card.
+  &__actions {
+    @extend %ods-margin-top-6, %ods-margin-top-11-breakpoint-large;
   }
 
   &--white {
@@ -154,40 +194,51 @@ $ods-landscape-card-height-large-breakpoint-large: 421px;
     }
   }
 
+  &--yellow {
+    & .ods-landscape-card__content {
+      @extend %ods-color-bg-yellow;
+    }
+  }
+
+  &--green-light {
+    & .ods-landscape-card__content {
+      @extend %ods-color-bg-green-light;
+    }
+  }
+
+  &--beige {
+    & .ods-landscape-card__content {
+      @extend %ods-color-bg-beige;
+    }
+  }
+
   &--image-breakpoint-medium {
     & .ods-landscape-card__media {
-      img {
-        display: none;
-        @include breakpoints.medium {
-          display: block;
-        }
+      display: none;
+
+      @include breakpoints.medium {
+        display: block;
       }
     }
   }
 
   &--zoom {
-    & .ods-landscape-card__link {
-      & .ods-landscape-card__media {
-        overflow: hidden;
+    & .ods-landscape-card__media {
+      overflow: hidden;
 
-        img {
-          transform: scale(1);
-          transition: transform animation.$duration-slow animation.$easing;
-        }
+      img {
+        transform: scale(1);
+        transition: transform animation.$duration-slow animation.$easing;
       }
+    }
 
-      &:hover {
-        & .ods-landscape-card__media {
-          img {
-            transform: scale(1.1);
-          }
-        }
-      }
+    &:has(.ods-landscape-card__link:hover) .ods-landscape-card__media img {
+      transform: scale(1.1);
     }
   }
 
   &--external {
-    & .ods-landscape-card__link .ods-landscape-card__heading {
+    & .ods-landscape-card__heading {
       &::after,
       &:hover::after {
         font-family: "Oslo Icons", Arial, Helvetica, sans-serif !important;

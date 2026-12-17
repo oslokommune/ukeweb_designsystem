@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added `ods-landscape-card--image-columns-4`, `ods-landscape-card--image-columns-5` and `ods-landscape-card--image-columns-6` modifiers to the Landscape card, to set how many of the 12 grid columns the image takes up on medium and up. The text takes up the rest of the columns.
+- Added `ods-landscape-card--yellow`, `ods-landscape-card--green-light` and `ods-landscape-card--beige` background color modifiers to the Landscape card, in addition to the existing `ods-landscape-card--white` and `ods-landscape-card--blue-light`. The color is applied to the text content.
+- Added `ods-landscape-card__actions` element to the Landscape card, for a card with a call to action button or link. The button or link is placed in `ods-landscape-card__actions` inside `ods-landscape-card__content`, and the card has no `ods-landscape-card__link`, so the call to action is the only link in the card.
+
+### Changed
+
+- Refactor in Landscape card component: on medium and up the card now uses a 12 column grid, where the image takes up 4 of 12 columns by default. The text content decides the height of the card, and the image follows that height. When the text grows, the image grows in height without getting wider.
+- **Breaking:** Landscape card markup changed, following the same pattern as the Portrait card. `ods-landscape-card__link` no longer wraps the whole card, but is placed in the heading: `<h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="…">Heading</a></h2>`. The heading text is the link text, the whole card is still clickable, and the focus ring is shown around the whole card. `ods-landscape-card__media` and `ods-landscape-card__content` are now direct children of `ods-landscape-card`. Cards using the old markup must be updated.
+
+### Fixed
+
+- Link with icon (`ods-link--arrow-right` and `ods-link--chevron-right`): the focus background now covers the icon. Before, the link box started 6px to the right of the icon, so the focus looked offset to the right. The position of the icon and the text is unchanged.
+
 ## [4.2.0]
 
 ### Added
