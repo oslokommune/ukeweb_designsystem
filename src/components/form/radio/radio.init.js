@@ -1,13 +1,24 @@
 import { createApp } from 'vue';
 import OdsRadiogroup from './radiogroup.vue';
 
+const examples = [
+  { id: 'ods-radio-vue-1', selectedValue: '40' },
+  { id: 'ods-radio-vue-2', selectedValue: '' },
+];
+
 document.addEventListener('DOMContentLoaded', () => {
-  if (document.getElementById('ods-radio-vue-1')) {
+  examples.forEach(({ id, selectedValue }, index) => {
+    const element = document.getElementById(id);
+
+    if (!element) {
+      return;
+    }
+
     const app = createApp({
-      name: 'OdsRadiogroupApp',
+      name: `OdsRadiogroupApp${index + 1}`,
       components: { OdsRadiogroup },
       data: () => ({
-        selectedValue: '40',
+        selectedValue,
         items: {
           20: 'Item 20',
           40: 'Item 40',
@@ -16,6 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
         fieldsetText: 'Select an option: ',
       }),
     });
-    app.mount('#ods-radio-vue-1');
-  }
+    app.mount(element);
+  });
 });

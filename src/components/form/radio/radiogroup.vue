@@ -1,7 +1,7 @@
 <template>
   <div>
-    <fieldset class="ods-fieldset ods-fieldset--no-border" :aria-describedby="errorMessage ? errorId : null" :aria-required="ariaRequired ? 'true' : null">
-      <legend class="ods-fieldset__legend">{{ fieldsetText }}</legend>
+    <fieldset class="ods-fieldset ods-fieldset--no-border" :aria-describedby="[ariaRequired ? requiredTextId : null, errorMessage ? errorId : null].filter(Boolean).join(' ') || null">
+      <legend class="ods-fieldset__legend">{{ fieldsetText }} <span v-if="ariaRequired" aria-hidden="true">*</span></legend>
       <ods-radio
         v-for="(label, value, index) in items"
         :key="index"
@@ -20,7 +20,7 @@
     <div role="alert" class="ods-status-message ods-status-message--danger" v-if="errorMessage">
       <p class="ods-status-message__content" :id="errorId"><span class="ods-status-message__icon ods-icon--error-hexa" aria-hidden="true"></span>{{ errorMessage }}</p>
     </div>
-    <div v-if="ariaRequired" class="ods-input__required" aria-hidden="true">{{ requiredText }}</div>
+    <div v-if="ariaRequired" class="ods-fieldset__required" :id="requiredTextId">{{ requiredText }}</div>
   </div>
 </template>
 <script>
@@ -70,9 +70,18 @@ export default {
       type: String,
       default: '',
     },
+
+    requiredId: {
+      type: String,
+      default: '',
+    },
   },
 
   computed: {
+    requiredTextId() {
+      return this.requiredId || `${this.name}-required`;
+    },
+
     selectedModel: {
       get() {
         return this.selected;

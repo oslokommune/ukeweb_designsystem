@@ -15,12 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Radiogroup Vue component now follows the fieldset convention for required groups: `aria-required` is no longer set on the fieldset, the legend shows an asterisk (\*), and the fieldset is linked to the visible required text with `aria-describedby`. It has also an optional `required-id` prop to the Radiogroup Vue component. Defaults to `{name}-required`.
 - Refactor in Landscape card component: on medium and up the card now uses a 12 column grid, where the image takes up 4 of 12 columns by default. The text content decides the height of the card, and the image follows that height. When the text grows, the image grows in height without getting wider.
 - **Breaking:** Landscape card markup changed, following the same pattern as the Portrait card. `ods-landscape-card__link` no longer wraps the whole card, but is placed in the heading: `<h2 class="ods-landscape-card__heading"><a class="ods-landscape-card__link" href="…">Heading</a></h2>`. The heading text is the link text, the whole card is still clickable, and the focus ring is shown around the whole card. `ods-landscape-card__media` and `ods-landscape-card__content` are now direct children of `ods-landscape-card`. Cards using the old markup must be updated.
 
 ### Fixed
 
+- Radiogroup Vue component now uses `ods-fieldset__required` for the required text instead of `ods-input__required`, so the asterisk no longer depends on the input styles being loaded.
 - Link with icon (`ods-link--arrow-right` and `ods-link--chevron-right`): the focus background now covers the icon. Before, the link box started 6px to the right of the icon, so the focus looked offset to the right. The position of the icon and the text is unchanged.
+- Fixed missing asterisk (\*) in the label of required select examples.
 
 ## [4.2.0]
 
