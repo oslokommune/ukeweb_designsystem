@@ -68,6 +68,16 @@
 
     grid-column: span 12 / span 12;
 
+    .ods-unordered-list__item {
+      @extend %ods-margin-top-2, %ods-margin-top-3-breakpoint-medium;
+
+      padding: 0;
+    }
+
+    &:not(:has(h2)) + &:not(:has(h2)) .ods-unordered-list {
+      @extend %ods-margin-top-2, %ods-margin-top-8-breakpoint-medium;
+    }
+
     &--half {
       @include breakpoints.medium {
         grid-column: span 6 / span 6;
