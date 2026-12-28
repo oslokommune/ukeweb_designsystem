@@ -54,7 +54,9 @@ SVG sources in `src/assets/icons/` → `build:icons` runs SVGO, then generates: 
 
 ### CI
 
-GitHub Actions runs `npm audit --audit-level high` → eslint → stylelint on push to `test` branch, then triggers devtools deployment. Releases are cut via GitHub releases (tag-based).
+Pull requests and pushes to `main` / `sprint/**` run `.github/workflows/npm.yml`: independent `audit` and `lint` jobs with pnpm. On PRs only changed files are linted.
+
+Push to the `test` branch and GitHub releases install with `pnpm install --frozen-lockfile` and run `pnpm audit --prod --audit-level=high` → eslint → stylelint, then trigger devtools. `pnpm-lock.yaml` must be committed and in sync with `package.json`. Releases are cut via GitHub releases (tag-based).
 
 ## Code style
 

@@ -78,13 +78,26 @@ jobs:
           MESSAGE_STATUS: 'AUDIT AND LINTING IN PROGRESS'
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
 
-      - name: Audit and lint
-        id: qa
-        run: |
-          npm install
-          npm audit --audit-level high --omit=dev
-          npm run eslint
-          npm run stylelint
+      # Same Node, pnpm and dependency tree as npm.yml, which checks the PRs.
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # ratchet:pnpm/action-setup@v6.1.0
+        with:
+          version: 10.33.2
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # ratchet:actions/setup-node@v7.0.0
+        with:
+          node-version: 24.15.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit runtime dependencies
+        run: pnpm audit --prod --audit-level=high
+
+      - name: ESLint
+        run: pnpm run eslint
+
+      - name: Stylelint
+        run: pnpm run stylelint
 
       - name: Update Slack status
         if: success()
