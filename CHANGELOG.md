@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Banner: updated spacing in link lists and the spacing between heading and text.
 - Radiogroup Vue component now follows the fieldset convention for required groups: `aria-required` is no longer set on the fieldset, the legend shows an asterisk (\*), and the fieldset is linked to the visible required text with `aria-describedby`. It has also an optional `required-id` prop to the Radiogroup Vue component. Defaults to `{name}-required`.
 
 ### Fixed
