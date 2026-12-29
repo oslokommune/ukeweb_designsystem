@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Banner: updated spacing in link lists and the spacing between heading and text.
+
 ## [4.2.0]
 
 ### Added
